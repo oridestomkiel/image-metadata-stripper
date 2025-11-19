@@ -1,0 +1,22 @@
+[package]
+name = "image-metadata-stripper"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+authors = ["Your Name <your.email@example.com>"]
+description = "CLI tool to strip EXIF and metadata from images"
+license = "MIT"
+repository = "https://github.com/yourusername/image-metadata-stripper"
+
+[dependencies]
+kamadak-exif = "0.5"
+clap = { version = "4.4", features = ["derive"] }
+walkdir = "2.4"
+image = { version = "0.24", default-features = false, features = ["jpeg", "png"] }
+anyhow = "1.0"
+indicatif = "0.17"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
